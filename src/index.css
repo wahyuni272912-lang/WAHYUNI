@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-primary-gowa: #105D38;
+  --color-primary-gowa-dark: #064E3B;
+  --color-primary-gowa-light: #F0FDF4;
+}
+
+body {
+  background-color: #F8FAFC !important;
+  font-family: var(--font-sans);
+}
+
+/* High Density Compact Enhancements */
+.card-density {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label-density {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.stat-value-density {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.25;
+}
+
+/* Dynamic status badges corresponding to the high density color specifications */
+.badge-density-pending {
+  background-color: #FEF3C7 !important;
+  color: #92400E !important;
+}
+
+.badge-density-approved {
+  background-color: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+.badge-density-rejected {
+  background-color: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+
+/* Dynamic leave type tag */
+.type-tag-density {
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  color: #64748B;
+  background-color: #F8FAFC;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* @media print for uniform A4 document output and standard office document formatting */
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 20mm; /* Standard office document margins: Top 2cm, Right 1.5cm, Bottom 2cm, Left 2cm */
+  }
+
+  body {
+    background-color: #ffffff !important;
+    background: white !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Make sure our main paper-like canvas expands to cover the printing printable area neatly */
+  .bg-white {
+    background-color: #ffffff !important;
+  }
+
+  /* Hide raw input form and navigation columns during printing */
+  #digital-leave-form {
+    display: none !important;
+  }
+}
+
+
